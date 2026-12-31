@@ -1,388 +1,88 @@
-<!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<!doctype html>
+<html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHAOS SMP — Выживание и живой чат без границ (1.21.11)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#09090B',
-            surface: '#111115',
-            surfaceAlt: '#17171D',
-            neonRed: '#FF2A2A',
-            neonOrange: '#FFA500',
-          },
-          fontFamily: {
-            display: ['Chakra Petch', 'sans-serif'],
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    body {
-      background-color: #09090B;
-      color: #F4F4F6;
-      font-family: 'Inter', sans-serif;
-    }
-    .chaos-gradient-text {
-      background: linear-gradient(90deg, #FF2A2A 0%, #FF6A00 50%, #FFA500 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .chaos-glow {
-      box-shadow: 0 0 32px rgba(255, 42, 42, 0.22), 0 0 64px rgba(255, 165, 0, 0.1);
-    }
-    .chaos-card {
-      background: linear-gradient(180deg, rgba(23, 23, 29, 0.92) 0%, rgba(15, 15, 19, 0.96) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .chaos-card:hover {
-      border-color: rgba(255, 165, 0, 0.35);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="ChaosSMP — Minecraft SMP с PvP-рангами, кастомными предметами и голосовым чатом.">
+<title>CHAOSSMP — Выживание начинается здесь</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{colors:{void:'#09090d',panel:'#141419',red:'#ff303b',orange:'#ff922e'},fontFamily:{display:['Chakra Petch','sans-serif'],sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']}}}};</script>
+<style>
+body{background:#09090d;color:#f4f4f5;font-family:Inter,sans-serif}
+.grad{background:linear-gradient(100deg,#ff303b,#ff922e 70%,#ffc05b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:linear-gradient(145deg,#1b1b23,#111116);border:1px solid #ffffff14;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#ff922e66}
+.glow{box-shadow:0 0 60px #ff303b18}
+.gridbg{background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:42px 42px}
+.btn{background:linear-gradient(100deg,#ff303b,#ff922e);color:#100b08;font-weight:800}
+.btn:hover{filter:brightness(1.1)}
+.secondary{border:1px solid #ffffff20;background:#ffffff08}
+.secondary:hover{background:#ffffff12}
+a{transition:color .2s}
+</style>
 </head>
-<body class="antialiased selection:bg-neonRed/30 selection:text-white">
-
-  <!-- Toast уведомление -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-surfaceAlt border border-neonOrange/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium">
-    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-    <span id="toast-text">Адрес скопирован!</span>
-  </div>
-
-  <!-- Навигация -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/80 border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-display text-xl sm:text-2xl font-bold tracking-wider flex items-center gap-1">
-        <span class="text-neonRed">CHAOS</span><span class="text-neonOrange">SMP</span>
-        <span class="ml-2 text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">1.21.11</span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-300">
-        <a href="#features" class="hover:text-neonOrange transition-colors">Особенности</a>
-        <a href="#translator" class="hover:text-neonOrange transition-colors">Автоперевод</a>
-        <a href="#how-to-join" class="hover:text-neonOrange transition-colors">Как зайти</a>
-        <a href="#rules" class="hover:text-neonOrange transition-colors">Правила</a>
-      </nav>
-
-      <button onclick="copyServerAddress()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-semibold bg-neonRed/15 hover:bg-neonRed/25 text-white border border-neonRed/50 transition cursor-pointer">
-        Копировать IP
-      </button>
-    </div>
-  </header>
-
-  <!-- Главный экран -->
-  <section class="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-24">
-    <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-neonRed/15 blur-[130px]"></div>
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300">
-            <span class="w-2 h-2 rounded-full bg-neonOrange animate-pulse"></span>
-            <span>Purpur 1.21.11 • Java &amp; Bedrock • Усиленная защита аккаунтов</span>
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-6xl font-bold leading-tight tracking-tight">
-            ВЫЖИВАНИЕ БЕЗ ГРАНИЦ НА <span class="chaos-gradient-text">CHAOS SMP</span>
-          </h1>
-
-          <p class="text-zinc-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Обновлённый сервер Minecraft на стабильной инфраструктуре с живым международным чатом, защитой от ботов и взломов, а также честным выживанием в фирменном стиле ChaosSMP.
-          </p>
-
-          <!-- Блок адреса сервера -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-            <div class="flex items-center justify-between gap-4 px-4 py-3 rounded-xl bg-surfaceAlt border border-white/10 font-mono text-sm sm:text-base">
-              <div>
-                <span class="text-zinc-500 text-xs block font-sans">IP-адрес сервера (Java)</span>
-                <span id="server-ip" class="text-white font-semibold">chaossmpgood.mcsh.gg:12585</span>
-              </div>
-              <button onclick="copyServerAddress()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-neonRed to-neonOrange text-black font-sans font-bold text-xs sm:text-sm hover:opacity-95 transition cursor-pointer">
-                Скопировать
-              </button>
-            </div>
-
-            <a href="#how-to-join" class="px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-center font-semibold text-sm text-white transition">
-              Как начать играть
-            </a>
-          </div>
-        </div>
-
-        <!-- Виджет статуса сервера -->
-        <div class="lg:col-span-5">
-          <div class="chaos-card chaos-glow rounded-2xl p-6 space-y-5">
-            <div class="flex items-center justify-between border-b border-white/10 pb-4">
-              <div class="flex items-center gap-3">
-                <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
-                <div>
-                  <div class="font-display font-bold text-lg tracking-wide text-white">СЕРВЕР В СЕТИ</div>
-                  <div class="text-xs text-zinc-400 font-mono">chaossmpgood.mcsh.gg • Purpur 1.21.11</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 text-sm">
-              <div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/5">
-                <div class="text-zinc-500 text-xs">Порт Java</div>
-                <div class="font-mono text-xl font-bold text-neonOrange mt-1">12585</div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/5">
-                <div class="text-zinc-500 text-xs">Порт Bedrock</div>
-                <div class="font-mono text-xl font-bold text-emerald-400 mt-1">12380</div>
-              </div>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-neonRed/10 border border-neonRed/25 text-xs text-zinc-300 leading-relaxed">
-              <span class="font-semibold text-neonOrange">Безопасность аккаунтов:</span> при первом входе используйте <span class="font-mono text-white">/reg &lt;пароль&gt; &lt;повтор&gt;</span>, а язык чата настраивается через <span class="font-mono text-white">/lang</span>.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Особенности -->
-  <section id="features" class="py-16 border-t border-white/10 bg-surface/40">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-      <div class="max-w-2xl space-y-2">
-        <span class="text-xs font-mono uppercase tracking-widest text-neonOrange">Почему ChaosSMP</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold">Всё для стабильной и честной игры</h2>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="chaos-card rounded-2xl p-5 space-y-2.5">
-          <div class="font-mono text-xs text-neonOrange">01 / ПРОИЗВОДИТЕЛЬНОСТЬ</div>
-          <h3 class="font-display text-xl font-bold">Purpur 1.21.11</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">Тонкая настройка ядра и фоновых задач сохраняет стабильную работу даже при активной игре и большом чате.</p>
-        </div>
-
-        <div class="chaos-card rounded-2xl p-5 space-y-2.5">
-          <div class="font-mono text-xs text-neonOrange">02 / МЕЖДУНАРОДНЫЙ ЧАТ</div>
-          <h3 class="font-display text-xl font-bold">Асинхронный перевод</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">Игроки из разных стран общаются на своём языке без задержек и потери смысла оригинала.</p>
-        </div>
-
-        <div class="chaos-card rounded-2xl p-5 space-y-2.5">
-          <div class="font-mono text-xs text-neonOrange">03 / ЗАЩИТА АККАУНТОВ</div>
-          <h3 class="font-display text-xl font-bold">Безопасный вход</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">Надёжное хеширование паролей, защита от перебора, капча и блокировка подозрительных прокси-подключений.</p>
-        </div>
-
-        <div class="chaos-card rounded-2xl p-5 space-y-2.5">
-          <div class="font-mono text-xs text-neonOrange">04 / ЕДИНЫЙ СТИЛЬ</div>
-          <h3 class="font-display text-xl font-bold">Чистый интерфейс</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">Единое оформление сообщений, подсказок и окон без визуального шума и лишних отвлекающих элементов.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Интерактивное прев'ю автоперевода -->
-  <section id="translator" class="py-16 border-t border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="chaos-card rounded-2xl p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-5 space-y-4">
-          <span class="text-xs font-mono uppercase tracking-widest text-neonRed">ChaosTranslator</span>
-          <h2 class="font-display text-3xl font-bold">Понимайте игроков на любом языке</h2>
-          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-            По умолчанию язык подбирается под настройки клиента Minecraft (<span class="font-mono text-white">auto</span>), но его можно переключить вручную командой <span class="font-mono text-neonOrange">/lang</span>.
-          </p>
-
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button onclick="selectLang('ru')" data-lang="ru" class="lang-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold bg-gradient-to-r from-neonRed to-neonOrange text-black cursor-pointer">/lang ru</button>
-            <button onclick="selectLang('uk')" data-lang="uk" class="lang-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 cursor-pointer">/lang uk</button>
-            <button onclick="selectLang('en')" data-lang="en" class="lang-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 cursor-pointer">/lang en</button>
-            <button onclick="selectLang('off')" data-lang="off" class="lang-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 cursor-pointer">/lang off</button>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7">
-          <div class="rounded-xl bg-obsidian border border-white/10 p-5 font-mono text-xs sm:text-sm space-y-3">
-            <div class="flex items-center justify-between text-[11px] text-zinc-500 border-b border-white/10 pb-2">
-              <span>ПРЕВЬЮ ИГРОВОГО ЧАТА</span>
-              <span id="active-lang-badge" class="text-neonOrange">РЕЖИМ: RU</span>
-            </div>
-            <div id="chat-preview-lines" class="space-y-2.5 leading-relaxed"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Как зайти -->
-  <section id="how-to-join" class="py-16 border-t border-white/10 bg-surface/40">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-      <div class="max-w-2xl space-y-2">
-        <span class="text-xs font-mono uppercase tracking-widest text-neonOrange">Быстрый старт</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold">Как зайти на ChaosSMP за 1 минуту</h2>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="chaos-card rounded-2xl p-6 space-y-3">
-          <div class="w-8 h-8 rounded-lg bg-neonRed/20 border border-neonRed/40 text-neonRed font-mono font-bold flex items-center justify-center text-sm">1</div>
-          <h3 class="font-display text-xl font-bold">Выберите версию 1.21.11</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            Запустите Minecraft <span class="text-white font-mono">1.21.11</span> и укажите адрес <span class="text-neonOrange font-mono">chaossmpgood.mcsh.gg</span>. Для Java используйте порт <span class="text-white font-mono">12585</span>, а для Bedrock — порт <span class="text-white font-mono">12380</span>.
-          </p>
-        </div>
-
-        <div class="chaos-card rounded-2xl p-6 space-y-3">
-          <div class="w-8 h-8 rounded-lg bg-neonOrange/20 border border-neonOrange/40 text-neonOrange font-mono font-bold flex items-center justify-center text-sm">2</div>
-          <h3 class="font-display text-xl font-bold">Зарегистрируйте аккаунт</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">При первом входе введите <span class="text-white font-mono">/reg &lt;пароль&gt; &lt;пароль&gt;</span>, а при следующих заходах используйте <span class="text-white font-mono">/login &lt;пароль&gt;</span>.</p>
-        </div>
-
-        <div class="chaos-card rounded-2xl p-6 space-y-3">
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-mono font-bold flex items-center justify-center text-sm">3</div>
-          <h3 class="font-display text-xl font-bold">Настройте язык и выживайте</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">Проверьте язык чата через <span class="text-white font-mono">/lang auto</span> или выберите нужный код языка и отправляйтесь исследовать мир.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Правила -->
-  <section id="rules" class="py-16 border-t border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-      <div class="max-w-2xl space-y-2">
-        <span class="text-xs font-mono uppercase tracking-widest text-neonRed">Порядок на сервере</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold">Основные правила</h2>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="chaos-card rounded-xl p-5 flex gap-4">
-          <span class="font-mono text-neonOrange font-bold">01.</span>
-          <div>
-            <h3 class="font-semibold text-white">Никаких читов и нечестных модификаций</h3>
-            <p class="text-sm text-zinc-400 mt-1">Запрещены X-Ray, киллаура, автокликеры, спидхаки и любые моды, дающие преимущество в PvP или добыче ресурсов.</p>
-          </div>
-        </div>
-
-        <div class="chaos-card rounded-xl p-5 flex gap-4">
-          <span class="font-mono text-neonOrange font-bold">02.</span>
-          <div>
-            <h3 class="font-semibold text-white">Уважение в чате и отсутствие спама</h3>
-            <p class="text-sm text-zinc-400 mt-1">Запрещены оскорбления на национальной почве, токсичность, флуд, спам и реклама сторонних проектов.</p>
-          </div>
-        </div>
-
-        <div class="chaos-card rounded-xl p-5 flex gap-4">
-          <span class="font-mono text-neonOrange font-bold">03.</span>
-          <div>
-            <h3 class="font-semibold text-white">Запрет эксплуатации багов и дюпов</h3>
-            <p class="text-sm text-zinc-400 mt-1">О найденных уязвимостях и дюпах сообщайте администрации — использование ошибок сервера в своих целях наказывается.</p>
-          </div>
-        </div>
-
-        <div class="chaos-card rounded-xl p-5 flex gap-4">
-          <span class="font-mono text-neonOrange font-bold">04.</span>
-          <div>
-            <h3 class="font-semibold text-white">Берегите свой аккаунт и не нагружайте мир</h3>
-            <p class="text-sm text-zinc-400 mt-1">Не передавайте пароль третьим лицам и не стройте лаг-машины, способные уронить производительность сервера.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Футер -->
-  <footer class="border-t border-white/10 bg-surface py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-400">
-      <div class="font-display font-bold tracking-wider text-base">
-        <span class="text-neonRed">CHAOS</span><span class="text-neonOrange">SMP</span>
-        <span class="font-sans font-normal text-xs text-zinc-500 ml-2">• Не связано с Mojang AB</span>
-      </div>
-      <div class="font-mono text-xs text-zinc-500">
-        Minecraft 1.21.11 • chaossmpgood.mcsh.gg (Java 12585 / Bedrock 12380)
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    function copyServerAddress() {
-      const ip = document.getElementById('server-ip').textContent.trim();
-      navigator.clipboard.writeText(ip).then(() => {
-        showToast(`Скопировано: ${ip}`);
-      }).catch(() => {
-        showToast(`Адрес сервера: ${ip}`);
-      });
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastText = document.getElementById('toast-text');
-      toastText.textContent = message;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      toast.classList.add('translate-y-0', 'opacity-100');
-
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.remove('translate-y-0', 'opacity-100');
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2500);
-    }
-
-    const chatPresets = {
-      ru: [
-        { player: 'Alex_UA', text: 'Кто пойдёт в Незер за незеритом?', tag: 'UK→RU' },
-        { player: 'MaxPro', text: 'Я готов, только возьмите зелья огнестойкости', tag: null },
-        { player: 'Liam_UK', text: 'Построил портал возле базы, координаты скинул', tag: 'EN→RU' },
-      ],
-      uk: [
-        { player: 'Alex_UA', text: 'Хто піде в Незер за незеритом?', tag: null },
-        { player: 'MaxPro', text: 'Я готовий, тільки візьміть зілля вогнестійкості', tag: 'RU→UK' },
-        { player: 'Liam_UK', text: 'Побудував портал біля бази, координати скинув', tag: 'EN→UK' },
-      ],
-      en: [
-        { player: 'Alex_UA', text: 'Who is going to the Nether for netherite?', tag: 'UK→EN' },
-        { player: 'MaxPro', text: 'I am ready, just bring fire resistance potions', tag: 'RU→EN' },
-        { player: 'Liam_UK', text: 'Built a portal near base, dropped the coords', tag: null },
-      ],
-      off: [
-        { player: 'Alex_UA', text: 'Хто піде в Незер за незеритом?', tag: null },
-        { player: 'MaxPro', text: 'Я готовий, только возьмите зелья огнестойкости', tag: null },
-        { player: 'Liam_UK', text: 'Built a portal near base, dropped the coords', tag: null },
-      ],
-    };
-
-    function selectLang(lang) {
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        const isActive = btn.dataset.lang === lang;
-        btn.className = isActive
-          ? 'lang-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold bg-gradient-to-r from-neonRed to-neonOrange text-black cursor-pointer'
-          : 'lang-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 cursor-pointer';
-      });
-
-      document.getElementById('active-lang-badge').textContent = `РЕЖИМ: ${lang.toUpperCase()}`;
-      const container = document.getElementById('chat-preview-lines');
-      container.innerHTML = '';
-
-      chatPresets[lang].forEach((item) => {
-        const row = document.createElement('div');
-        row.className = 'flex flex-wrap items-baseline gap-1.5';
-        row.innerHTML = `
-          <span class="text-amber-300">▪</span>
-          <span class="text-white font-semibold">${item.player}</span>
-          <span class="text-neonOrange font-bold">»</span>
-          <span class="text-zinc-300">${item.text}</span>
-          ${item.tag ? `<span class="text-[11px] text-zinc-500">[${item.tag}]</span>` : ''}
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    selectLang('ru');
-  </script>
-</body>
-</html>
+<body class="antialiased">
+<div class="fixed inset-0 gridbg pointer-events-none opacity-60"></div>
+<header class="sticky top-0 z-50 border-b border-white/10 bg-void/90 backdrop-blur-xl">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
+<a href="#" class="font-display text-2xl font-bold"><span class="text-red">CHAOS</span><span class="text-orange">SMP</span><span class="ml-2 text-[10px] font-mono text-zinc-500">1.21.11</span></a>
+<nav class="hidden lg:flex gap-7 text-sm text-zinc-400"><a href="#mechanics" class="hover:text-orange">Механики</a><a href="#launcher" class="hover:text-orange">Лаунчер</a><a href="#connect" class="hover:text-orange">Подключение</a><a href="#rules" class="hover:text-orange">Правила</a></nav>
+<div class="flex gap-2"><a href="https://bobrykmv-lgtm.github.io/ChaosLauncher-Website/" target="_blank" rel="noopener" class="hidden sm:block secondary rounded-xl px-4 py-2.5 text-xs font-bold">Лаунчер ↗</a><button onclick="copy('chaossmpgood.mcsh.gg:12585')" class="btn rounded-xl px-3 sm:px-4 py-2.5 text-xs">Копировать IP</button></div>
+</div></header>
+<main class="relative">
+<section class="relative overflow-hidden"><div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-full bg-red/10 blur-[150px]"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 grid lg:grid-cols-2 gap-12 items-center">
+<div><div class="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-zinc-300 mb-7">● <span class="ml-2">Minecraft 1.21.11 · Java Edition</span></div>
+<p class="font-mono text-xs tracking-[.25em] text-orange mb-4">ТВОЯ ИСТОРИЯ. ТВОИ ПРАВИЛА.</p>
+<h1 class="font-display text-5xl sm:text-7xl font-bold leading-[.98]">ВЫЖИВАЙ.<br><span class="grad">СРАЖАЙСЯ.</span><br>МЕНЯЙ ХАОС.</h1>
+<p class="mt-7 max-w-xl text-zinc-400 sm:text-lg leading-relaxed">ChaosSMP — мир, где PvP влияет на твой ранг, кастомные предметы меняют привычное выживание, а каждый игрок может оставить свой след.</p>
+<div class="flex flex-col sm:flex-row gap-3 mt-9"><a href="#connect" class="btn rounded-xl px-6 py-4 text-center text-sm">Играть на ChaosSMP →</a><a href="https://bobrykmv-lgtm.github.io/ChaosLauncher-Website/" target="_blank" rel="noopener" class="secondary rounded-xl px-6 py-4 text-center text-sm font-bold">Скачать ChaosLauncher ↗</a></div>
+<div class="flex flex-wrap gap-5 mt-9 text-xs text-zinc-500 font-mono"><span>● PvP-ранги</span><span>● Кастомные предметы</span><span>● Голосовой чат</span></div></div>
+<div class="card glow rounded-3xl p-5 sm:p-7">
+<div class="flex justify-between items-center border-b border-white/10 pb-5"><div><div class="text-[10px] font-mono tracking-widest text-zinc-500">CHAOSSMP NETWORK</div><div class="font-display text-2xl font-bold mt-1">СИСТЕМА РАНГОВ</div></div><span class="text-red bg-red/10 border border-red/20 rounded-xl px-3 py-2 text-xs font-mono">PVP</span></div>
+<div class="space-y-3 py-6">
+<div class="rounded-xl bg-void border border-orange/30 p-4 flex justify-between items-center"><div class="flex gap-3 items-center"><b class="font-display text-3xl grad">01</b><div><b>Высший ранг</b><div class="text-xs text-zinc-500">Сила III · Скорость II</div></div></div><span class="text-orange text-xs">MAX</span></div>
+<div class="rounded-xl bg-void/80 border border-white/5 p-4 flex gap-3 items-center"><b class="font-display text-3xl text-zinc-300">05</b><div><b>Средний ранг</b><div class="text-xs text-zinc-500">Сила II · Скорость I</div></div></div>
+<div class="rounded-xl bg-void/80 border border-white/5 p-4 flex gap-3 items-center"><b class="font-display text-3xl text-zinc-500">10</b><div><b>Стартовый ранг</b><div class="text-xs text-zinc-500">Начни свой путь</div></div></div>
+</div><p class="rounded-xl bg-orange/5 border border-orange/15 p-4 text-sm text-zinc-400">Побеждай в PvP, повышай ранг и открывай более сильные эффекты. Ранг №1 может занимать только один игрок.</p>
+</div></div></section>
+<section id="mechanics" class="border-t border-white/10 py-20 bg-white/[.015]"><div class="max-w-7xl mx-auto px-4 sm:px-6">
+<p class="font-mono text-xs tracking-widest text-orange mb-3">01 / GAMEPLAY</p><h2 class="font-display text-4xl sm:text-5xl font-bold mb-4">МЕХАНИКИ <span class="grad">CHAOS</span></h2><p class="text-zinc-500 text-sm max-w-2xl mb-10">Авторские системы сервера добавляют новые цели, тактику и способы взаимодействия с миром.</p>
+<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">01 / RANKS</div><h3 class="font-display text-2xl font-bold mb-3">Ранги за PvP</h3><p class="text-sm text-zinc-400 leading-relaxed">Десять рангов, которые меняются после PvP-побед и поражений. Чем выше ранг, тем сильнее эффекты. Первое место — только для одного игрока.</p></article>
+<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">02 / ITEMS</div><h3 class="font-display text-2xl font-bold mb-3">Кастомные предметы</h3><p class="text-sm text-zinc-400 leading-relaxed">Сумка с дополнительными слотами, зонт, фонарик и новые продукты: капуста, кукуруза, сыр и помидор.</p></article>
+<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">03 / VOICE</div><h3 class="font-display text-2xl font-bold mb-3">Голосовой чат</h3><p class="text-sm text-zinc-400 leading-relaxed">Общайся с игроками голосом прямо в Minecraft через Simple Voice Chat. Для голосовой связи используется отдельный UDP-порт.</p></article>
+<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">04 / TRANSLATOR</div><h3 class="font-display text-2xl font-bold mb-3">Перевод чата</h3><p class="text-sm text-zinc-400 leading-relaxed">Настраивай язык общения командой <span class="font-mono text-orange">/lang</span> и общайся с игроками на разных языках.</p></article>
+<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">05 / FACTIONS</div><h3 class="font-display text-2xl font-bold mb-3">Фракции и отряды</h3><p class="text-sm text-zinc-400 leading-relaxed">Фракционные механики и управляемые отряды добавляют координацию и тактику в игровой процесс.</p></article>
+<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">06 / EVENTS</div><h3 class="font-display text-2xl font-bold mb-3">События Chaos</h3><p class="text-sm text-zinc-400 leading-relaxed">Неожиданные события и атмосферные эффекты могут менять привычный ход игры. Будь готов к сюрпризам.</p></article>
+</div></div></section>
+<section id="launcher" class="border-t border-white/10 py-20"><div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
+<div><p class="font-mono text-xs tracking-widest text-orange mb-3">02 / YOUR EXPERIENCE</p><h2 class="font-display text-4xl sm:text-5xl font-bold">ТВОЙ СЕРВЕР.<br><span class="grad">ТВОЙ CHAOS.</span></h2><p class="mt-6 text-zinc-400 leading-relaxed">Исследуй мир, развивайся, собирай ресурсы, создавай союзы и проверяй навыки в PvP. ChaosSMP объединяет выживание и авторские системы сервера.</p><ul class="mt-7 space-y-3 text-sm text-zinc-300"><li><span class="text-orange mr-2">✓</span>Minecraft 1.21.11</li><li><span class="text-orange mr-2">✓</span>Собственные плагины и игровые механики</li><li><span class="text-orange mr-2">✓</span>Голосовой чат и фирменный ресурс-пак</li></ul></div>
+<div class="card glow rounded-3xl p-7 sm:p-9"><div class="font-mono text-[10px] tracking-widest text-zinc-500">CHAOS LAUNCHER</div><h3 class="font-display text-3xl font-bold mt-3">Запускай игру<br><span class="grad">удобнее.</span></h3><p class="text-sm text-zinc-400 leading-relaxed mt-4">Перейди на официальный сайт лаунчера ChaosSMP, чтобы узнать о нём подробнее.</p><a href="https://bobrykmv-lgtm.github.io/ChaosLauncher-Website/" target="_blank" rel="noopener" class="btn inline-flex rounded-xl px-5 py-3.5 mt-7 text-sm">Перейти на сайт лаунчера ↗</a><div class="mt-7 pt-5 border-t border-white/10 text-xs text-zinc-500 font-mono">CHAOSSMP × CHAOSLAUNCHER</div></div>
+</div></section>
+<section id="connect" class="border-t border-white/10 py-20 bg-white/[.015]"><div class="max-w-5xl mx-auto px-4 sm:px-6">
+<div class="text-center mb-10"><p class="font-mono text-xs tracking-widest text-orange mb-3">03 / CONNECT</p><h2 class="font-display text-4xl sm:text-5xl font-bold">ПОДКЛЮЧАЙСЯ К <span class="grad">CHAOS</span></h2><p class="text-sm text-zinc-500 mt-4">Адреса для подключения к серверу и голосовому чату.</p></div>
+<div class="card glow rounded-3xl p-5 sm:p-8 grid sm:grid-cols-2 gap-4">
+<div class="rounded-2xl bg-void border border-white/10 p-5"><div class="text-xs text-zinc-500 mb-2">ИГРОВОЙ АДРЕС · JAVA</div><div class="font-mono text-lg font-bold break-all">chaossmpgood.mcsh.gg</div><div class="text-xs text-orange mt-2">Порт игры: 12585</div><button onclick="copy('chaossmpgood.mcsh.gg:12585')" class="secondary rounded-lg px-4 py-2 mt-5 text-xs font-bold">Скопировать Java IP</button></div>
+<div class="rounded-2xl bg-void border border-white/10 p-5"><div class="text-xs text-zinc-500 mb-2">ГОЛОСОВОЙ ЧАТ · UDP</div><div class="font-mono text-lg font-bold break-all">135.148.171.122</div><div class="text-xs text-orange mt-2">Порт голосовой связи: 10456</div><button onclick="copy('135.148.171.122:10456')" class="secondary rounded-lg px-4 py-2 mt-5 text-xs font-bold">Скопировать Voice Chat</button></div>
+<div class="sm:col-span-2 rounded-xl bg-orange/5 border border-orange/15 p-4 text-xs sm:text-sm text-zinc-400 leading-relaxed"><b class="text-orange">Важно:</b> порт 10456 относится к голосовому чату Simple Voice Chat, а не к подключению Minecraft. Для входа на сервер используй игровой IP и порт 12585.</div>
+</div></div></section>
+<section id="rules" class="border-t border-white/10 py-20"><div class="max-w-7xl mx-auto px-4 sm:px-6"><p class="font-mono text-xs tracking-widest text-orange mb-3">04 / FAIR PLAY</p><h2 class="font-display text-4xl sm:text-5xl font-bold mb-10">ПРАВИЛА <span class="grad">СЕРВЕРА</span></h2><div class="grid md:grid-cols-2 gap-4">
+<div class="card rounded-2xl p-5"><b class="text-orange font-mono mr-3">01</b><b>Честная игра</b><p class="text-sm text-zinc-500 mt-2">Запрещены читы и модификации, дающие нечестное преимущество.</p></div>
+<div class="card rounded-2xl p-5"><b class="text-orange font-mono mr-3">02</b><b>Уважение к игрокам</b><p class="text-sm text-zinc-500 mt-2">Не допускаются травля, оскорбления и провокации на почве национальности.</p></div>
+<div class="card rounded-2xl p-5"><b class="text-orange font-mono mr-3">03</b><b>Без дюпов и эксплуатации багов</b><p class="text-sm text-zinc-500 mt-2">О найденных ошибках сообщай администрации, а не используй их ради преимущества.</p></div>
+<div class="card rounded-2xl p-5"><b class="text-orange font-mono mr-3">04</b><b>Без спама и лаг-машин</b><p class="text-sm text-zinc-500 mt-2">Не засоряй чат и не создавай конструкции, мешающие работе сервера.</p></div>
+</div></div></section>
+</main>
+<footer class="relative border-t border-white/10 bg-panel py-8"><div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500"><div class="font-display text-lg font-bold"><span class="text-red">CHAOS</span><span class="text-orange">SMP</span><span class="font-sans font-normal text-[10px] text-zinc-600 ml-2">Не связано с Mojang AB</span></div><div class="font-mono">Minecraft 1.21.11 · chaossmpgood.mcsh.gg:12585</div><a class="hover:text-orange" href="https://bobrykmv-lgtm.github.io/ChaosLauncher-Website/" target="_blank" rel="noopener">ChaosLauncher ↗</a></div></footer>
+<div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 pointer-events-none transition-all rounded-xl border border-orange/30 bg-panel px-5 py-3 text-sm shadow-2xl">Скопировано</div>
+<script>
+let timer;
+function copy(value){const toast=document.getElementById('toast');const show=()=>{toast.textContent='Скопировано: '+value;toast.classList.remove('opacity-0','translate-y-3');toast.classList.add('opacity-100','translate-y-0');clearTimeout(timer);timer=setTimeout(()=>{toast.classList.add('opacity-0','translate-y-3');toast.classList.remove('opacity-100','translate-y-0')},2200)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(show).catch(()=>{toast.textContent=value;show()})}else{const el=document.createElement('textarea');el.value=value;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();try{document.execCommand('copy')}catch(e){}el.remove();show()}}
+</script>
+</body></html>
