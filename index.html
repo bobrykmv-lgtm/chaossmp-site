@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09090d">
-<meta name="description" content="ChaosSMP — Minecraft SMP с PvP-рангами, кастомными предметами и голосовым чатом.">
+<meta name="theme-color" content="#070714">
+<meta name="description" content="ChaosSMP — Minecraft SMP с кастомными предметами и голосовым чатом.">
 <title>CHAOSSMP — Выживание начинается здесь</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>tailwind.config={theme:{extend:{colors:{void:'#09090d',panel:'#141419',red:'#ff303b',orange:'#ff922e'},fontFamily:{display:['Chakra Petch','sans-serif'],sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']}}}};</script>
+<script>tailwind.config={theme:{extend:{colors:{void:'#070714',panel:'#101028',violet2:'#a78bfa',aqua:'#22d3ee'},fontFamily:{display:['Chakra Petch','sans-serif'],sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']}}}};</script>
 <style>
-body{background:#09090d;color:#f4f4f5;font-family:Inter,sans-serif}
-.grad{background:linear-gradient(100deg,#ff303b,#ff922e 70%,#ffc05b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card{background:linear-gradient(145deg,#1b1b23,#111116);border:1px solid #ffffff14;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#ff922e66}
-.glow{box-shadow:0 0 60px #ff303b18}
-.gridbg{background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:42px 42px}
-.btn{background:linear-gradient(100deg,#ff303b,#ff922e);color:#100b08;font-weight:800}
+body{background:radial-gradient(900px 600px at 0% 30%,#7c3aed22,transparent),radial-gradient(900px 600px at 100% 65%,#06b6d41c,transparent),#070714;color:#f4f4f5;font-family:Inter,sans-serif}
+.grad{background:linear-gradient(100deg,#a78bfa,#e879f9 45%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:linear-gradient(145deg,#1a1740,#0d0d22);border:1px solid #ffffff14;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#22d3ee88}
+.glow{box-shadow:0 0 60px #8b5cf640}
+.gridbg{background-image:linear-gradient(#a78bfa0d 1px,transparent 1px),linear-gradient(90deg,#a78bfa0d 1px,transparent 1px);background-size:42px 42px}
+.btn{background:linear-gradient(100deg,#a78bfa,#22d3ee);color:#070714;font-weight:800}
 .btn:hover{filter:brightness(1.1)}
 .secondary{border:1px solid #ffffff20;background:#ffffff08}
 .secondary:hover{background:#ffffff12}
@@ -29,57 +29,49 @@ a{transition:color .2s}
 <div class="fixed inset-0 gridbg pointer-events-none opacity-60"></div>
 <header class="sticky top-0 z-50 border-b border-white/10 bg-void/90 backdrop-blur-xl">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
-<a href="#" class="font-display text-2xl font-bold"><span class="text-red">CHAOS</span><span class="text-orange">SMP</span><span class="ml-2 text-[10px] font-mono text-zinc-500">1.21.11</span></a>
-<nav class="hidden lg:flex gap-7 text-sm text-zinc-400"><a href="#mechanics" class="hover:text-orange">Механики</a><a href="#launcher" class="hover:text-orange">Лаунчер</a><a href="#connect" class="hover:text-orange">Подключение</a><a href="#rules" class="hover:text-orange">Правила</a></nav>
-<div class="flex gap-2"><a href="https://bobrykmv-lgtm.github.io/ChaosLauncher-Website/" target="_blank" rel="noopener" class="hidden sm:block secondary rounded-xl px-4 py-2.5 text-xs font-bold">Лаунчер ↗</a><button onclick="copy('chaossmpgood.mcsh.gg:12585')" class="btn rounded-xl px-3 sm:px-4 py-2.5 text-xs">Копировать IP</button></div>
+<a href="#" class="font-display text-2xl font-bold"><span class="text-violet2">CHAOS</span><span class="text-aqua">SMP</span><span class="ml-2 text-[10px] font-mono text-zinc-500">1.21.11</span></a>
+<nav class="hidden lg:flex gap-7 text-sm text-zinc-400"><a href="#mechanics" class="hover:text-aqua">Механики</a><a href="#launcher" class="hover:text-aqua">Лаунчер</a><a href="#connect" class="hover:text-aqua">Подключение</a><a href="#rules" class="hover:text-aqua">Правила</a></nav>
+<div class="flex gap-2"><a href="https://bobrykmv-lgtm.github.io/ChaosLauncher-Website/" target="_blank" rel="noopener" class="hidden sm:block secondary rounded-xl px-4 py-2.5 text-xs font-bold">Лаунчер ↗</a><button onclick="copy('chaossmp.mineserver.uno:41545')" class="btn rounded-xl px-3 sm:px-4 py-2.5 text-xs">Копировать IP</button></div>
 </div></header>
 <main class="relative">
-<section class="relative overflow-hidden"><div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-full bg-red/10 blur-[150px]"></div>
-<div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 grid lg:grid-cols-2 gap-12 items-center">
+<section class="relative overflow-hidden"><div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-full bg-violet2/10 blur-[150px]"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 text-center flex flex-col items-center">
 <div><div class="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-zinc-300 mb-7">● <span class="ml-2">Minecraft 1.21.11 · Java Edition</span></div>
-<p class="font-mono text-xs tracking-[.25em] text-orange mb-4">ТВОЯ ИСТОРИЯ. ТВОИ ПРАВИЛА.</p>
+<p class="font-mono text-xs tracking-[.25em] text-aqua mb-4">ТВОЯ ИСТОРИЯ. ТВОИ ПРАВИЛА.</p>
 <h1 class="font-display text-5xl sm:text-7xl font-bold leading-[.98]">ВЫЖИВАЙ.<br><span class="grad">СРАЖАЙСЯ.</span><br>МЕНЯЙ ХАОС.</h1>
-<p class="mt-7 max-w-xl text-zinc-400 sm:text-lg leading-relaxed">ChaosSMP — мир, где PvP влияет на твой ранг, кастомные предметы меняют привычное выживание, а каждый игрок может оставить свой след.</p>
-<div class="flex flex-col sm:flex-row gap-3 mt-9"><a href="#connect" class="btn rounded-xl px-6 py-4 text-center text-sm">Играть на ChaosSMP →</a><a href="https://bobrykmv-lgtm.github.io/ChaosLauncher-Website/" target="_blank" rel="noopener" class="secondary rounded-xl px-6 py-4 text-center text-sm font-bold">Скачать ChaosLauncher ↗</a></div>
-<div class="flex flex-wrap gap-5 mt-9 text-xs text-zinc-500 font-mono"><span>● PvP-ранги</span><span>● Кастомные предметы</span><span>● Голосовой чат</span></div></div>
-<div class="card glow rounded-3xl p-5 sm:p-7">
-<div class="flex justify-between items-center border-b border-white/10 pb-5"><div><div class="text-[10px] font-mono tracking-widest text-zinc-500">CHAOSSMP NETWORK</div><div class="font-display text-2xl font-bold mt-1">СИСТЕМА РАНГОВ</div></div><span class="text-red bg-red/10 border border-red/20 rounded-xl px-3 py-2 text-xs font-mono">PVP</span></div>
-<div class="space-y-3 py-6">
-<div class="rounded-xl bg-void border border-orange/30 p-4 flex justify-between items-center"><div class="flex gap-3 items-center"><b class="font-display text-3xl grad">01</b><div><b>Высший ранг</b><div class="text-xs text-zinc-500">Сила III · Скорость II</div></div></div><span class="text-orange text-xs">MAX</span></div>
-<div class="rounded-xl bg-void/80 border border-white/5 p-4 flex gap-3 items-center"><b class="font-display text-3xl text-zinc-300">05</b><div><b>Средний ранг</b><div class="text-xs text-zinc-500">Сила II · Скорость I</div></div></div>
-<div class="rounded-xl bg-void/80 border border-white/5 p-4 flex gap-3 items-center"><b class="font-display text-3xl text-zinc-500">10</b><div><b>Стартовый ранг</b><div class="text-xs text-zinc-500">Начни свой путь</div></div></div>
-</div><p class="rounded-xl bg-orange/5 border border-orange/15 p-4 text-sm text-zinc-400">Побеждай в PvP, повышай ранг и открывай более сильные эффекты. Ранг №1 может занимать только один игрок.</p>
-</div></div></section>
+<p class="mt-7 max-w-xl mx-auto text-zinc-400 sm:text-lg leading-relaxed">ChaosSMP — мир, где кастомные предметы меняют привычное выживание, а каждый игрок может оставить свой след.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-3 mt-9"><a href="#connect" class="btn rounded-xl px-6 py-4 text-center text-sm">Играть на ChaosSMP →</a><a href="https://bobrykmv-lgtm.github.io/ChaosLauncher-Website/" target="_blank" rel="noopener" class="secondary rounded-xl px-6 py-4 text-center text-sm font-bold">Скачать ChaosLauncher ↗</a></div>
+<div class="flex flex-wrap justify-center gap-5 mt-9 text-xs text-zinc-500 font-mono"><span>● Кастомные предметы</span><span>● Голосовой чат</span></div></div>
+</div></section>
 <section id="mechanics" class="border-t border-white/10 py-20 bg-white/[.015]"><div class="max-w-7xl mx-auto px-4 sm:px-6">
-<p class="font-mono text-xs tracking-widest text-orange mb-3">01 / GAMEPLAY</p><h2 class="font-display text-4xl sm:text-5xl font-bold mb-4">МЕХАНИКИ <span class="grad">CHAOS</span></h2><p class="text-zinc-500 text-sm max-w-2xl mb-10">Авторские системы сервера добавляют новые цели, тактику и способы взаимодействия с миром.</p>
+<p class="font-mono text-xs tracking-widest text-aqua mb-3">01 / GAMEPLAY</p><h2 class="font-display text-4xl sm:text-5xl font-bold mb-4">МЕХАНИКИ <span class="grad">CHAOS</span></h2><p class="text-zinc-500 text-sm max-w-2xl mb-10">Авторские системы сервера добавляют новые цели, тактику и способы взаимодействия с миром.</p>
 <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
-<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">01 / RANKS</div><h3 class="font-display text-2xl font-bold mb-3">Ранги за PvP</h3><p class="text-sm text-zinc-400 leading-relaxed">Десять рангов, которые меняются после PvP-побед и поражений. Чем выше ранг, тем сильнее эффекты. Первое место — только для одного игрока.</p></article>
-<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">02 / ITEMS</div><h3 class="font-display text-2xl font-bold mb-3">Кастомные предметы</h3><p class="text-sm text-zinc-400 leading-relaxed">Сумка с дополнительными слотами, зонт, фонарик и новые продукты: капуста, кукуруза, сыр и помидор.</p></article>
-<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">03 / VOICE</div><h3 class="font-display text-2xl font-bold mb-3">Голосовой чат</h3><p class="text-sm text-zinc-400 leading-relaxed">Общайся с игроками голосом прямо в Minecraft через Simple Voice Chat. Для голосовой связи используется отдельный UDP-порт.</p></article>
-<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">04 / TRANSLATOR</div><h3 class="font-display text-2xl font-bold mb-3">Перевод чата</h3><p class="text-sm text-zinc-400 leading-relaxed">Настраивай язык общения командой <span class="font-mono text-orange">/lang</span> и общайся с игроками на разных языках.</p></article>
-<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">05 / FACTIONS</div><h3 class="font-display text-2xl font-bold mb-3">Фракции и отряды</h3><p class="text-sm text-zinc-400 leading-relaxed">Фракционные механики и управляемые отряды добавляют координацию и тактику в игровой процесс.</p></article>
-<article class="card rounded-2xl p-6"><div class="text-orange font-mono text-xs mb-6">06 / EVENTS</div><h3 class="font-display text-2xl font-bold mb-3">События Chaos</h3><p class="text-sm text-zinc-400 leading-relaxed">Неожиданные события и атмосферные эффекты могут менять привычный ход игры. Будь готов к сюрпризам.</p></article>
+<article class="card rounded-2xl p-6"><div class="text-aqua font-mono text-xs mb-6">01 / ITEMS</div><h3 class="font-display text-2xl font-bold mb-3">Кастомные предметы</h3><p class="text-sm text-zinc-400 leading-relaxed">Сумка с дополнительными слотами, зонт, фонарик и новые продукты: капуста, кукуруза, сыр и помидор.</p></article>
+<article class="card rounded-2xl p-6"><div class="text-aqua font-mono text-xs mb-6">02 / VOICE</div><h3 class="font-display text-2xl font-bold mb-3">Голосовой чат</h3><p class="text-sm text-zinc-400 leading-relaxed">Общайся с игроками голосом прямо в Minecraft через Simple Voice Chat. Голосовая связь подключается автоматически после входа на сервер.</p></article>
+<article class="card rounded-2xl p-6"><div class="text-aqua font-mono text-xs mb-6">03 / TRANSLATOR</div><h3 class="font-display text-2xl font-bold mb-3">Перевод чата</h3><p class="text-sm text-zinc-400 leading-relaxed">Настраивай язык общения командой <span class="font-mono text-aqua">/lang</span> и общайся с игроками на разных языках.</p></article>
+<article class="card rounded-2xl p-6"><div class="text-aqua font-mono text-xs mb-6">04 / FACTIONS</div><h3 class="font-display text-2xl font-bold mb-3">Фракции и отряды</h3><p class="text-sm text-zinc-400 leading-relaxed">Фракционные механики и управляемые отряды добавляют координацию и тактику в игровой процесс.</p></article>
+<article class="card rounded-2xl p-6"><div class="text-aqua font-mono text-xs mb-6">05 / EVENTS</div><h3 class="font-display text-2xl font-bold mb-3">События Chaos</h3><p class="text-sm text-zinc-400 leading-relaxed">Неожиданные события и атмосферные эффекты могут менять привычный ход игры. Будь готов к сюрпризам.</p></article>
 </div></div></section>
 <section id="launcher" class="border-t border-white/10 py-20"><div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
-<div><p class="font-mono text-xs tracking-widest text-orange mb-3">02 / YOUR EXPERIENCE</p><h2 class="font-display text-4xl sm:text-5xl font-bold">ТВОЙ СЕРВЕР.<br><span class="grad">ТВОЙ CHAOS.</span></h2><p class="mt-6 text-zinc-400 leading-relaxed">Исследуй мир, развивайся, собирай ресурсы, создавай союзы и проверяй навыки в PvP. ChaosSMP объединяет выживание и авторские системы сервера.</p><ul class="mt-7 space-y-3 text-sm text-zinc-300"><li><span class="text-orange mr-2">✓</span>Minecraft 1.21.11</li><li><span class="text-orange mr-2">✓</span>Собственные плагины и игровые механики</li><li><span class="text-orange mr-2">✓</span>Голосовой чат и фирменный ресурс-пак</li></ul></div>
+<div><p class="font-mono text-xs tracking-widest text-aqua mb-3">02 / YOUR EXPERIENCE</p><h2 class="font-display text-4xl sm:text-5xl font-bold">ТВОЙ СЕРВЕР.<br><span class="grad">ТВОЙ CHAOS.</span></h2><p class="mt-6 text-zinc-400 leading-relaxed">Исследуй мир, развивайся, собирай ресурсы, создавай союзы и проверяй навыки в PvP. ChaosSMP объединяет выживание и авторские системы сервера.</p><ul class="mt-7 space-y-3 text-sm text-zinc-300"><li><span class="text-aqua mr-2">✓</span>Minecraft 1.21.11</li><li><span class="text-aqua mr-2">✓</span>Собственные плагины и игровые механики</li><li><span class="text-aqua mr-2">✓</span>Голосовой чат и фирменный ресурс-пак</li></ul></div>
 <div class="card glow rounded-3xl p-7 sm:p-9"><div class="font-mono text-[10px] tracking-widest text-zinc-500">CHAOS LAUNCHER</div><h3 class="font-display text-3xl font-bold mt-3">Запускай игру<br><span class="grad">удобнее.</span></h3><p class="text-sm text-zinc-400 leading-relaxed mt-4">Перейди на официальный сайт лаунчера ChaosSMP, чтобы узнать о нём подробнее.</p><a href="https://bobrykmv-lgtm.github.io/ChaosLauncher-Website/" target="_blank" rel="noopener" class="btn inline-flex rounded-xl px-5 py-3.5 mt-7 text-sm">Перейти на сайт лаунчера ↗</a><div class="mt-7 pt-5 border-t border-white/10 text-xs text-zinc-500 font-mono">CHAOSSMP × CHAOSLAUNCHER</div></div>
 </div></section>
 <section id="connect" class="border-t border-white/10 py-20 bg-white/[.015]"><div class="max-w-5xl mx-auto px-4 sm:px-6">
-<div class="text-center mb-10"><p class="font-mono text-xs tracking-widest text-orange mb-3">03 / CONNECT</p><h2 class="font-display text-4xl sm:text-5xl font-bold">ПОДКЛЮЧАЙСЯ К <span class="grad">CHAOS</span></h2><p class="text-sm text-zinc-500 mt-4">Адреса для подключения к серверу и голосовому чату.</p></div>
+<div class="text-center mb-10"><p class="font-mono text-xs tracking-widest text-aqua mb-3">03 / CONNECT</p><h2 class="font-display text-4xl sm:text-5xl font-bold">ПОДКЛЮЧАЙСЯ К <span class="grad">CHAOS</span></h2><p class="text-sm text-zinc-500 mt-4">Адреса для подключения к серверу и голосовому чату.</p></div>
 <div class="card glow rounded-3xl p-5 sm:p-8 grid sm:grid-cols-2 gap-4">
-<div class="rounded-2xl bg-void border border-white/10 p-5"><div class="text-xs text-zinc-500 mb-2">ИГРОВОЙ АДРЕС · JAVA</div><div class="font-mono text-lg font-bold break-all">chaossmpgood.mcsh.gg</div><div class="text-xs text-orange mt-2">Порт игры: 12585</div><button onclick="copy('chaossmpgood.mcsh.gg:12585')" class="secondary rounded-lg px-4 py-2 mt-5 text-xs font-bold">Скопировать Java IP</button></div>
-<div class="rounded-2xl bg-void border border-white/10 p-5"><div class="text-xs text-zinc-500 mb-2">ГОЛОСОВОЙ ЧАТ · UDP</div><div class="font-mono text-lg font-bold break-all">135.148.171.122</div><div class="text-xs text-orange mt-2">Порт голосовой связи: 10456</div><button onclick="copy('135.148.171.122:10456')" class="secondary rounded-lg px-4 py-2 mt-5 text-xs font-bold">Скопировать Voice Chat</button></div>
-<div class="sm:col-span-2 rounded-xl bg-orange/5 border border-orange/15 p-4 text-xs sm:text-sm text-zinc-400 leading-relaxed"><b class="text-orange">Важно:</b> порт 10456 относится к голосовому чату Simple Voice Chat, а не к подключению Minecraft. Для входа на сервер используй игровой IP и порт 12585.</div>
+<div class="rounded-2xl bg-void border border-white/10 p-5"><div class="text-xs text-zinc-500 mb-2">ИГРОВОЙ АДРЕС · JAVA</div><div class="font-mono text-lg font-bold break-all">chaossmp.mineserver.uno</div><div class="text-xs text-aqua mt-2">Порт игры: 41545</div><button onclick="copy('chaossmp.mineserver.uno:41545')" class="secondary rounded-lg px-4 py-2 mt-5 text-xs font-bold">Скопировать Java IP</button></div>
+<div class="rounded-2xl bg-void border border-white/10 p-5"><div class="text-xs text-zinc-500 mb-2">ГОЛОСОВОЙ ЧАТ · UDP</div><div class="font-mono text-lg font-bold break-all">chaossmp.mineserver.uno</div><div class="text-xs text-aqua mt-2">Порт голосовой связи: 41545</div><button onclick="copy('chaossmp.mineserver.uno:41545')" class="secondary rounded-lg px-4 py-2 mt-5 text-xs font-bold">Скопировать Voice Chat</button></div>
+<div class="sm:col-span-2 rounded-xl bg-aqua/5 border border-aqua/15 p-4 text-xs sm:text-sm text-zinc-400 leading-relaxed"><b class="text-aqua">Важно:</b> голосовой чат Simple Voice Chat использует тот же порт 41545 (UDP). Отдельно его вводить не нужно: установи мод и зайди на сервер.</div>
 </div></div></section>
-<section id="rules" class="border-t border-white/10 py-20"><div class="max-w-7xl mx-auto px-4 sm:px-6"><p class="font-mono text-xs tracking-widest text-orange mb-3">04 / FAIR PLAY</p><h2 class="font-display text-4xl sm:text-5xl font-bold mb-10">ПРАВИЛА <span class="grad">СЕРВЕРА</span></h2><div class="grid md:grid-cols-2 gap-4">
-<div class="card rounded-2xl p-5"><b class="text-orange font-mono mr-3">01</b><b>Честная игра</b><p class="text-sm text-zinc-500 mt-2">Запрещены читы и модификации, дающие нечестное преимущество.</p></div>
-<div class="card rounded-2xl p-5"><b class="text-orange font-mono mr-3">02</b><b>Уважение к игрокам</b><p class="text-sm text-zinc-500 mt-2">Не допускаются травля, оскорбления и провокации на почве национальности.</p></div>
-<div class="card rounded-2xl p-5"><b class="text-orange font-mono mr-3">03</b><b>Без дюпов и эксплуатации багов</b><p class="text-sm text-zinc-500 mt-2">О найденных ошибках сообщай администрации, а не используй их ради преимущества.</p></div>
-<div class="card rounded-2xl p-5"><b class="text-orange font-mono mr-3">04</b><b>Без спама и лаг-машин</b><p class="text-sm text-zinc-500 mt-2">Не засоряй чат и не создавай конструкции, мешающие работе сервера.</p></div>
+<section id="rules" class="border-t border-white/10 py-20"><div class="max-w-7xl mx-auto px-4 sm:px-6"><p class="font-mono text-xs tracking-widest text-aqua mb-3">04 / FAIR PLAY</p><h2 class="font-display text-4xl sm:text-5xl font-bold mb-10">ПРАВИЛА <span class="grad">СЕРВЕРА</span></h2><div class="grid md:grid-cols-2 gap-4">
+<div class="card rounded-2xl p-5"><b class="text-aqua font-mono mr-3">01</b><b>Честная игра</b><p class="text-sm text-zinc-500 mt-2">Запрещены читы и модификации, дающие нечестное преимущество.</p></div>
+<div class="card rounded-2xl p-5"><b class="text-aqua font-mono mr-3">02</b><b>Уважение к игрокам</b><p class="text-sm text-zinc-500 mt-2">Не допускаются травля, оскорбления и провокации на почве национальности.</p></div>
+<div class="card rounded-2xl p-5"><b class="text-aqua font-mono mr-3">03</b><b>Без дюпов и эксплуатации багов</b><p class="text-sm text-zinc-500 mt-2">О найденных ошибках сообщай администрации, а не используй их ради преимущества.</p></div>
+<div class="card rounded-2xl p-5"><b class="text-aqua font-mono mr-3">04</b><b>Без спама и лаг-машин</b><p class="text-sm text-zinc-500 mt-2">Не засоряй чат и не создавай конструкции, мешающие работе сервера.</p></div>
 </div></div></section>
 </main>
-<footer class="relative border-t border-white/10 bg-panel py-8"><div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500"><div class="font-display text-lg font-bold"><span class="text-red">CHAOS</span><span class="text-orange">SMP</span><span class="font-sans font-normal text-[10px] text-zinc-600 ml-2">Не связано с Mojang AB</span></div><div class="font-mono">Minecraft 1.21.11 · chaossmpgood.mcsh.gg:12585</div><a class="hover:text-orange" href="https://bobrykmv-lgtm.github.io/ChaosLauncher-Website/" target="_blank" rel="noopener">ChaosLauncher ↗</a></div></footer>
-<div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 pointer-events-none transition-all rounded-xl border border-orange/30 bg-panel px-5 py-3 text-sm shadow-2xl">Скопировано</div>
+<footer class="relative border-t border-white/10 bg-panel py-8"><div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500"><div class="font-display text-lg font-bold"><span class="text-violet2">CHAOS</span><span class="text-aqua">SMP</span><span class="font-sans font-normal text-[10px] text-zinc-600 ml-2">Не связано с Mojang AB</span></div><div class="font-mono">Minecraft 1.21.11 · chaossmp.mineserver.uno:41545</div><a class="hover:text-aqua" href="https://bobrykmv-lgtm.github.io/ChaosLauncher-Website/" target="_blank" rel="noopener">ChaosLauncher ↗</a></div></footer>
+<div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 pointer-events-none transition-all rounded-xl border border-aqua/30 bg-panel px-5 py-3 text-sm shadow-2xl">Скопировано</div>
 <script>
 let timer;
 function copy(value){const toast=document.getElementById('toast');const show=()=>{toast.textContent='Скопировано: '+value;toast.classList.remove('opacity-0','translate-y-3');toast.classList.add('opacity-100','translate-y-0');clearTimeout(timer);timer=setTimeout(()=>{toast.classList.add('opacity-0','translate-y-3');toast.classList.remove('opacity-100','translate-y-0')},2200)};
